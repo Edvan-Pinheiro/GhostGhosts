@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 40 40">
+  <rect width="17" height="8.125" x="11.5" y="29.375" fill="#ffc49c" />
+  <path fill="#a16a4a" d="M29,38H11v-9.125h18V38z M12,37h16v-7.125H12V37z" />
+  <polygon fill="#ffc49c" points="8.5,34.5 8.5,31.5 5.5,31.5 5.5,28.405 2.5,28.405 2.5,17.5 37.5,17.5 37.5,28.405 34.5,28.405 34.5,31.5 31.5,31.5 31.5,34.5" />
+  <polygon fill="#a16a4a" points="2,17 2,28.905 5,28.905 5,32 8,32 8,35 12,35 12,34 9,34 9,32 9,31 8,31 6,31 6,28.905 6,27.905 5,27.905 3,27.905 3,18 37,18 37,27.905 35,27.905 34,27.905 34,28.905 34,31 32,31 31,31 31,32 31,34 28,34 28,35 32,35 32,32 35,32 35,28.905 38,28.905 38,17" />
+  <rect width="3" height="3" x="32" y="17" fill="#ffc49c" />
+  <rect width="3" height="3" x="29" y="17" fill="#ffeea3" />
+  <rect width="3" height="3" x="29" y="20" fill="#ffeea3" />
+  <rect width="3" height="3" x="26" y="17" fill="#ffeea3" />
+  <rect width="3" height="3" x="26" y="20" fill="#36404d" />
+  <rect width="3" height="3" x="26" y="23" fill="#ffeea3" />
+  <rect width="3" height="3" x="23" y="20" fill="#ffeea3" />
+  <rect width="3" height="3" x="23" y="23" fill="#ffeea3" />
+  <rect width="3" height="3" x="5" y="17" fill="#ffc49c" />
+  <rect width="3" height="3" x="8" y="17" fill="#ffeea3" />
+  <rect width="3" height="3" x="8" y="20" fill="#ffeea3" />
+  <rect width="3" height="3" x="11" y="17" fill="#ffeea3" />
+  <rect width="3" height="3" x="11" y="20" fill="#36404d" />
+  <rect width="3" height="3" x="11" y="23" fill="#ffeea3" />
+  <rect width="3" height="3" x="14" y="20" fill="#ffeea3" />
+  <rect width="3" height="3" x="14" y="23" fill="#ffeea3" />
+  <polygon fill="#ffc49c" points="29,14 29,11 26,11 23,11 20,11 17,11 14,11 11,11 11,14 8,14 8,17 11,17 14,17 14,20 17,20 23,20 26,20 26,17 29,17 32,17 32,14" />
+  <rect width="3" height="3" x="11" y="29" fill="#66798f" />
+  <rect width="3" height="3" x="5" y="35" fill="#66798f" />
+  <rect width="11" height="3" x="29" y="26" fill="#66798f" />
+  <rect width="11" height="3" y="26" fill="#66798f" />
+  <rect width="3" height="3" x="26" y="29" fill="#66798f" />
+  <rect width="3" height="3" x="32" y="35" fill="#66798f" />
+  <rect width="18.93" height="1" x="10.66" y="11" fill="#a16a4a" />
+  <polygon fill="#a16a4a" points="20,26 17,26 17,29 20,29 23,29 23,26" />
+  <rect width="3" height="3" x="21" y="32" fill="#a16a4a" />
+  <rect width="4" height="3" x="18" y="29" fill="#a16a4a" />
+  <rect width="3" height="3" x="16" y="32" fill="#a16a4a" />
+  <rect width="3" height="3" x="8" y="32" fill="#66798f" />
+  <rect width="3" height="3" x="29" y="32" fill="#66798f" />
+  <polygon fill="#a16a4a" points="32,2 32,5 29,5 29,8 26,8 26,11 29,11 29,14 32,14 32,17 35,17 35,14 35,11 35,8 35,5 35,2" />
+  <polygon fill="#a16a4a" points="11,8 11,5 8,5 8,2 5,2 5,5 5,8 5,11 5,14 5,17 8,17 8,14 11,14 11,11 14,11 14,8" />
+</svg>
