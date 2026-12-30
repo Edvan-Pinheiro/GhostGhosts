@@ -1,75 +1,1170 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport"content="width=device-width,initial-scale=1.0"><title>Os GhostGhost</title><style>
-::-webkit-scrollbar{width:0px;height:0px}body{margin:0;background-color:#000;image-rendering:pixelated;user-select:none;font-family:'San Francisco','Segoe UI','Open Sans','Helvetica Neue',sans-serif;color:#333}
-.HUD{display:grid;justify-content:center;align-items:start;grid-template-rows:auto 1fr;position:absolute;height:calc(100% - 200px);bottom:100px;right:60px;border-radius:0;box-shadow:0 8px 32px #0003;border:4px solid #0f0a00;background:linear-gradient(135deg,#08f8,#fb03,#fb03,#2af3,#4fd3,#4fd3,#4A884F);padding:15px;animation:fadeIn 1.7s ease-in-out}
-.HUD img{pointer-events:none;display:block;margin:0 auto;width:300px;height:auto}.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:5px}.montanha::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(to bottom,#0000,#07660f71)}
-.menu-item{padding:5px 10px;border-radius:0;background:linear-gradient(145deg,#fff9,#aaa9);box-shadow:0 4px 15px #0000001a;font-size:0.8rem;text-transform:uppercase;text-align:center;letter-spacing:1px;cursor:pointer;position:relative;overflow:hidden;border:2px solid #0009;margin:1px}
-.menu-item img{width:100%;height:62px;object-fit:contain;filter:brightness(0.8) saturate(0);transition:filter 0.3s ease}.filtroO{position:absolute;height:150vh;margin-top:-200px;margin-left:-100px;width:150%;pointer-events:none;background:#ffba6c10;z-index:2;background-image:url(ghost/noisy.png);opacity:0.6;animation:particulass 0.17s infinite}
-.menu-item::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(120deg,transparent,#ffffff4d,transparent);transition:all 0.5s ease}.menu-item:hover::before{left:100%}
-.menu-item:hover{background:linear-gradient(145deg,#fff,#62B047);box-shadow:0 6px 20px #00000026;color:#fff;border:3px solid #fff;margin:0}.menu-item:hover img{filter:brightness(1)}
-#container-jogo{position:relative;width:100%;height:100vh;border-radius:0;box-shadow:0 8px 32px #0003;background:linear-gradient(to bottom,#0560e7,#ffba6c,#ffd139,#ffe8b7,#fff);overflow:hidden}
-.nuvem{position:absolute;width:200px;height:150px;background-image:url("ghost/nuvem001.png");background-repeat:no-repeat;background-position:inherit;background-size:contain;animation:moverNuvens 80s linear infinite}
-.montanha{position:absolute;width:1920px;height:300px;background-image:url("ghost/vigat.png");background-repeat:repeat-x;background-position:inherit;background-size:contain;bottom:60px}
-.navezinha{pointer-events:none;display:inline-block;position:absolute;height:70px;width:70px;animation:moverNuvens 250s linear infinite;opacity:0.6}.navezinha img{width:100%;transform:rotate(-30deg)}
-.montanha-1{animation:moverMontanhas1 20s linear infinite}.montanha-2{animation:moverMontanhas2 20s linear infinite}.chao-1{animation:moverChao1 5s linear infinite}.chao-2{animation:moverChao2 5s linear infinite}
-.arvore{position:absolute;width:150px;height:300px;background-image:url("ghost/TorreDeGhostGhostAzul.png");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:110px;animation:moverArvores 15s linear infinite}
-.chao{pointer-events:none;position:absolute;width:1920px;height:90px;background-image:url("ghost/Grama.png");background-repeat:no-repeat;background-position:inherit;background-size:cover;bottom:0}
-.chao::after{content:"";position:absolute;width:1920px;height:120px;background-image:url("ghost/GramaFolhas.png");background-repeat:repeat-x;background-position:inherit;background-size:contain;bottom:90px}
-.base{pointer-events:none;position:absolute;bottom:50px;left:50px;width:200px;height:200px;animation:puloBase 1s infinite}.base img{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.trem{position:absolute;width:7000px;height:150px;background-image:url("ghost/TremCPTM.png");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:330px;animation:moverTrem 50s linear infinite}
-.trem::after{content:"";position:absolute;width:100px;height:100px;background-image:url("ghost/Base002.gif");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:125px;left:4000px}
-.trem::before{content:"";position:absolute;width:100px;height:100px;background-image:url("ghost/BaseZ.png");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:125px;left:3800px}
-.poste{pointer-events:none;position:absolute;width:200px;height:400px;background-image:url("ghost/postehd.png");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:65px;animation:moverPoste 10s linear infinite}
-.mf{pointer-events:none;position:absolute;width:200px;height:100px;background-image:url("ghost/MuntanhaFlutuante.gif");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:330px;left:150px;animation:moverMF 2s infinite}
-.mf::before{content:"";position:absolute;width:200px;height:200px;background-image:url("ghost/BaseAkatsuki.gif");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:59px;left:30px}
-.mf::after{content:"";position:absolute;width:150px;height:150px;background-image:url("ghost/PetBaseNave.gif");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:120px;left:0px;animation:moverMF 3s infinite}
-.mf-tocha::before{content:"";position:absolute;width:100px;height:100px;background-image:url("ghost/Tocha.gif");background-repeat:no-repeat;background-position:inherit;background-size:contain;bottom:100px;left:-20px}
-.planodefundoo{position:absolute;top:0;left:0;width:100%;height:100%;background-image:url("ghost/FundoMontanhas.png");background-repeat:no-repeat;background-position:center;background-size:cover}
-.planodefundoo::before{content:"";position:absolute;width:100%;height:100%;background:linear-gradient(to bottom,#0000,#0000,#ffba6c44,#ffd13999)}
-.fooog{position:absolute;width:100%;height:100%;background:linear-gradient(to bottom,#0000,#ffba6c99,#2c8be4,#ffd139,#0000)}
-@keyframes puloBase{0%,20%,50%,80%,100%{transform:translateY(0)}40%{transform:translateY(-100px)}60%{transform:translateY(-5px)}}
-@keyframes moverNuvens{0%{transform:translateX(1920px)}100%{transform:translateX(-1920px)}}
-@keyframes moverMontanhas1{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-@keyframes moverMontanhas2{0%{transform:translateX(100%)}100%{transform:translateX(0)}}
-@keyframes moverArvores{0%{transform:translateX(1920px)}100%{transform:translateX(-1920px)}}
-@keyframes moverTrem{0%{transform:translateX(-7000px)}100%{transform:translateX(10000px)}}
-@keyframes moverChao1{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-@keyframes moverChao2{0%{transform:translateX(100%)}100%{transform:translateX(0)}}
-@keyframes moverPoste{0%{transform:translateX(1920px)}100%{transform:translateX(-1920px)}}
-@keyframes moverMF{0%{transform:translateY(0px)}50%{transform:translateY(20px)}100%{transform:translateY(0px)}}
-@keyframes particulass{0%{transform:translateY(0px)}50%{transform:translateY(200px)}75%{transform:translateY(50px)}100%{transform:translateX(100px)}}
-@keyframes fadeIn{from{opacity:0;transform:translateY(2000px)}to{opacity:1;transform:translateY(0)}}
-.montanhass-1{animation:moverChao1 80s linear infinite}.montanhass-2{animation:moverChao2 80s linear infinite}.montanhass{pointer-events:none;position:absolute;width:1920px;height:382px;background-image:url("ghost/montanhas.png");background-position:inherit;background-size:contain;bottom:120px}
-.bandeirinha{pointer-events:none;position:absolute;width:100px;height:100px;background-image:url("ghost/bandeira.apng");background-repeat:no-repeat;background-position:inherit;background-size:contain;margin-left:240px;bottom:359px;animation:moverPoste 161s linear infinite}
-.bandeirinhaM{pointer-events:none;position:absolute;width:100px;height:100px;background-image:url("ghost/Bandeira-mago.gif");background-repeat:no-repeat;background-position:inherit;background-size:contain;margin-left:960px;bottom:359px;animation:moverPoste 161s linear infinite}
-.graminhaa-1{animation:moverChao1 11s linear infinite}.graminhaa-2{animation:moverChao2 11s linear infinite}.graminhaa{content:"";position:absolute;width:1920px;height:200px;background-image:url("ghost/GramaFolhas000.png");background-repeat:repeat-x;background-position:inherit;background-size:contain;bottom:70px}
-</style></head><body><div id="container-jogo"><div class="filtroO"></div>
-<section class="animated-background"><div id="stars1"></div><div id="stars2"></div><div id="stars3"></div></section>
-<div class="fooog"></div><div class="planodefundoo"></div><div class="navezinha"><img src="ghost/Basevoar.gif"></div>
-<div class="nuvem"style="top:50px;left:100px"></div><div class="bandeirinhaM"></div>
-<div class="nuvem"style="top:150px;left:300px"></div><div class="bandeirinha"></div>
-<div class="montanhass montanhass-1"></div><div class="montanhass montanhass-2"></div>
-<div class="nuvem"style="top:100px;left:500px"></div><div class="trem"></div>
-<div class="montanha montanha-1"></div><div class="montanha montanha-2"></div>
-<div class="graminhaa graminhaa-1"></div><div class="graminhaa graminhaa-2"></div>
-<div class="arvore"style="left:200px"></div><div class="arvore"style="left:1400px"></div>
-<div class="HUD"><img style="margin-top:-100px"src="ghost/animgg.gif"><nav class="menu">
-<div class="menu-item" onclick="window.open('https://edvan.org/projetos/jogos-itch/', '_blank')"><img src="ghost/play.svg">Iniciar Jogo</div>
-<div class="menu-item"><img src="ghost/loading_bar.svg">Carregar Jogo</div>
-<div class="menu-item"><img src="ghost/chevron_right.svg">Opções</div>
-<div class="menu-item"><img src="ghost/settings.svg">Configurações</div>
-<div class="menu-item"><img src="ghost/help.svg">Ajuda</div>
-<div class="menu-item"><img src="ghost/leaderboard.svg">Ranking</div>
-<div class="menu-item"><img src="ghost/pixel_cat.svg">Perfil</div>
-<div class="menu-item"><img src="ghost/book_and_pencil.svg">Créditos</div>
-<div class="menu-item"><img src="ghost/close.svg">Sair</div>
-</nav></div><div class="poste"style="left:200px"></div>
-<div class="mf"></div><div class="mf mf-tocha"></div>
-<div class="chao chao-1"></div><div class="chao chao-2"></div>
-<div class="base"style="animation-delay:0.3s"><img src="ghost/Base000.gif"></div>
-<div class="base"style="left:200px;animation-delay:0.2s"><img src="ghost/Base003.gif"></div>
-<div class="base"style="left:350px;animation-delay:0.1s"><img src="ghost/Basejojo.gif"></div>
-<div class="poste"></div></div>
-<img src="ghost/Wallpaper-GhostGhost-2.png"style="width:100%">
-<!--Colocar mais seções aqui-->
-</body></html>
-<style>#stars1{width:1px;height:1px;background:transparent;animation:animStar 120s linear infinite;box-shadow:779px 1331px #fff,324px 42px #fff,303px 586px #fff,1312px 276px #fff,451px 625px #fff,521px 1931px #fff,1087px 1871px #fff,36px 1546px #fff,132px 934px #fff,1698px 901px #fff,1418px 664px #fff,1448px 1157px #fff,1084px 232px #fff,347px 1776px #fff,1722px 243px #fff,1629px 835px #fff,479px 969px #fff,1231px 960px #fff,586px 384px #fff,164px 527px #fff,8px 646px #fff,1150px 1126px #fff,665px 1357px #fff,1556px 1982px #fff,1260px 1961px #fff,1675px 1741px #fff,1843px 1514px #fff,718px 1628px #fff,242px 1343px #fff,1497px 1880px #fff,1364px 230px #fff,1739px 1302px #fff,636px 959px #fff,304px 686px #fff,614px 751px #fff,1935px 816px #fff,1428px 60px #fff,355px 335px #fff,1594px 158px #fff,90px 60px #fff,1553px 162px #fff,1239px 1825px #fff,1945px 587px #fff,749px 1785px #fff,1987px 1172px #fff,1301px 1237px #fff,1039px 342px #fff,1585px 1481px #fff,995px 1048px #fff,524px 932px #fff,214px 413px #fff,1701px 1300px #fff,1037px 1613px #fff,1871px 996px #fff,1360px 1635px #fff,1110px 1313px #fff,412px 1783px #fff,1949px 177px #fff,903px 1854px #fff,700px 1936px #fff,378px 125px #fff,308px 834px #fff,1118px 962px #fff,1350px 1929px #fff,781px 1811px #fff,561px 137px #fff,757px 1148px #fff,1670px 1979px #fff,343px 739px #fff,945px 795px #fff,576px 1903px #fff,1078px 1436px #fff,1583px 450px #fff,1366px 474px #fff,297px 1873px #fff,192px 162px #fff,1624px 1633px #fff,59px 453px #fff,82px 1872px #fff,1933px 498px #fff,1966px 1974px #fff,1975px 1688px #fff,779px 314px #fff,1858px 1543px #fff,73px 1507px #fff,1693px 975px #fff,1683px 108px #fff,1768px 1654px #fff,654px 14px #fff,494px 171px #fff,1689px 1895px #fff,1660px 263px #fff,1031px 903px #fff,1203px 1393px #fff,1333px 1421px #fff,1113px 41px #fff,1206px 1645px #fff,1325px 1635px #fff,142px 388px #fff,572px 215px #fff,1535px 296px #fff,1419px 407px #fff,1379px 1003px #fff,329px 469px #fff,1791px 1652px #fff,935px 1802px #fff,1330px 1820px #fff,421px 1933px #fff,828px 365px #fff,275px 316px #fff,707px 960px #fff,1605px 1554px #fff,625px 58px #fff,717px 1697px #fff,1669px 246px #fff,1925px 322px #fff,1154px 1803px #fff,1929px 295px #fff,1248px 240px #fff,1045px 1755px #fff,166px 942px #fff,1888px 1773px #fff,678px 1963px #fff,1370px 569px #fff,1974px 1400px #fff,1786px 460px #fff,51px 307px #fff,784px 1400px #fff,730px 1258px #fff,1712px 393px #fff,416px 170px #fff,1797px 1932px #fff,572px 219px #fff,1557px 1856px #fff,218px 8px #fff,348px 1334px #fff,469px 413px #fff,385px 1738px #fff,1357px 1818px #fff,240px 942px #fff,248px 1847px #fff,1535px 806px #fff,236px 1514px #fff,1429px 1556px #fff,73px 1633px #fff,1398px 1121px #fff,671px 1301px #fff,1404px 1663px #fff,740px 1018px #fff,1600px 377px #fff,785px 514px #fff,112px 1084px #fff,1915px 1887px #fff,1463px 1848px #fff,687px 1115px #fff,1268px 1768px #fff,1729px 1425px #fff,1284px 1022px #fff,801px 974px #fff,1975px 1317px #fff,1354px 834px #fff,1446px 1484px #fff,1283px 1786px #fff,11px 523px #fff,1842px 236px #fff,1355px 654px #fff,429px 7px #fff,1033px 1128px #fff,157px 297px #fff,545px 635px #fff,52px 1080px #fff,827px 1520px #fff,1121px 490px #fff,9px 309px #fff,1744px 1586px #fff,1014px 417px #fff,1534px 524px #fff,958px 552px #fff,1403px 1496px #fff,387px 703px #fff,1522px 548px #fff,1355px 282px #fff,1532px 601px #fff,1838px 790px #fff,290px 259px #fff,295px 598px #fff,1601px 539px #fff,1561px 1272px #fff,34px 1922px #fff,1024px 543px #fff,467px 369px #fff,722px 333px #fff,1976px 1255px #fff,766px 983px #fff,1582px 1285px #fff,12px 512px #fff,617px 1410px #fff,682px 577px #fff,1334px 1438px #fff,439px 327px #fff,1617px 1661px #fff,673px 129px #fff,794px 941px #fff,1386px 1902px #fff,37px 1353px #fff,1467px 1353px #fff,416px 18px #fff,187px 344px #fff,200px 1898px #fff,1491px 1619px #fff,811px 347px #fff,924px 1827px #fff,945px 217px #fff,1735px 1228px #fff,379px 1890px #fff,79px 761px #fff,825px 1837px #fff,1980px 1558px #fff,1308px 1573px #fff,1488px 1726px #fff,382px 1208px #fff,522px 595px #fff,1277px 1898px #fff,354px 552px #fff,161px 1784px #fff,614px 251px #fff,526px 1576px #fff,17px 212px #fff,179px 996px #fff,467px 1208px #fff,1944px 1838px #fff,1140px 1093px #fff,858px 1007px #fff,200px 1064px #fff,423px 1964px #fff,1945px 439px #fff,1377px 689px #fff,1120px 1437px #fff,1876px 668px #fff,907px 1324px #fff,343px 1976px #fff,1816px 1501px #fff,1849px 177px #fff,647px 91px #fff,1984px 1012px #fff,1336px 1300px #fff,128px 648px #fff,305px 1060px #fff,1324px 826px #fff,1263px 1314px #fff,1801px 629px #fff,1614px 1555px #fff,1634px 90px #fff,1603px 452px #fff,891px 1984px #fff,1556px 1906px #fff,121px 68px #fff,1676px 1714px #fff,516px 936px #fff,1947px 1492px #fff,1455px 1519px #fff,45px 602px #fff,205px 1039px #fff,793px 172px #fff,1562px 1739px #fff,1056px 110px #fff,1512px 379px #fff,1795px 1621px #fff,1848px 607px #fff,262px 1719px #fff,477px 991px #fff,483px 883px #fff,1239px 1197px #fff,1496px 647px #fff,1649px 25px #fff,1491px 1946px #fff,119px 996px #fff,179px 1472px #fff,1341px 808px #fff,1565px 1700px #fff,407px 1544px #fff,1754px 357px #fff,1288px 981px #fff,902px 1997px #fff,1755px 1668px #fff,186px 877px #fff,1202px 1882px #fff,461px 1213px #fff,1400px 748px #fff,1969px 1899px #fff,809px 522px #fff,514px 1219px #fff,374px 275px #fff,938px 1973px #fff,357px 552px #fff,144px 1722px #fff,1572px 912px #fff,402px 1858px #fff,1544px 1195px #fff,667px 1257px #fff,727px 1496px #fff,993px 232px #fff,1772px 313px #fff,1040px 1590px #fff,1204px 1973px #fff,1268px 79px #fff,1555px 1048px #fff,986px 1707px #fff,978px 1710px #fff,713px 360px #fff,407px 863px #fff,461px 736px #fff,284px 1608px #fff,103px 430px #fff,1283px 1319px #fff,977px 1186px #fff,1966px 1516px #fff,1287px 1129px #fff,70px 1098px #fff,1189px 889px #fff,1126px 1734px #fff,309px 1292px #fff,879px 764px #fff,65px 473px #fff,1003px 1959px #fff,658px 791px #fff,402px 1576px #fff,35px 622px #fff,529px 1589px #fff,164px 666px #fff,1876px 1290px #fff,1541px 526px #fff,270px 1297px #fff,440px 865px #fff,1500px 802px #fff,182px 1754px #fff,1264px 892px #fff,272px 1249px #fff,1289px 1535px #fff,190px 1646px #fff,955px 242px #fff,1456px 1597px #fff,1727px 1983px #fff,635px 801px #fff,226px 455px #fff,1396px 1710px #fff,849px 1863px #fff,237px 1264px #fff,839px 140px #fff,1122px 735px #fff,1280px 15px #fff,1318px 242px #fff,1819px 1148px #fff,333px 1392px #fff,1949px 553px #fff,1878px 1332px #fff,467px 548px #fff,1812px 1082px #fff,1067px 193px #fff,243px 156px #fff,483px 1616px #fff,1714px 933px #fff,759px 1800px #fff,1822px 995px #fff,1877px 572px #fff,581px 1084px #fff,107px 732px #fff,642px 1837px #fff,166px 1493px #fff,1555px 198px #fff,819px 307px #fff,947px 345px #fff,827px 224px #fff,927px 1394px #fff,540px 467px #fff,1093px 405px #fff,1140px 927px #fff,130px 529px #fff,33px 1980px #fff,1147px 1663px #fff,1616px 1436px #fff,528px 710px #fff,798px 1100px #fff,505px 1480px #fff,899px 641px #fff,1909px 1949px #fff,1311px 964px #fff,979px 1301px #fff,1393px 969px #fff,1793px 1886px #fff,292px 357px #fff,1196px 1718px #fff,1290px 1994px #fff,537px 1973px #fff,1181px 1674px #fff,1740px 1566px #fff,1307px 265px #fff,922px 522px #fff,1892px 472px #fff,384px 1746px #fff,392px 1098px #fff,647px 548px #fff,390px 1498px #fff,1246px 138px #fff,730px 876px #fff,192px 1472px #fff,1790px 1789px #fff,928px 311px #fff,1253px 1647px #fff,747px 1921px #fff,1561px 1025px #fff,1533px 1292px #fff,1985px 195px #fff,728px 729px #fff,1712px 1936px #fff,512px 1717px #fff,1528px 483px #fff,313px 1642px #fff,281px 1849px #fff,1212px 799px #fff,435px 1191px #fff,1422px 611px #fff,1718px 1964px #fff,411px 944px #fff,210px 636px #fff,1502px 1295px #fff,1434px 349px #fff,769px 60px #fff,747px 1053px #fff,789px 504px #fff,1436px 1264px #fff,1893px 1225px #fff,1394px 1788px #fff,1108px 1317px #fff,1673px 1395px #fff,854px 1010px #fff,1705px 80px #fff,1858px 148px #fff,1729px 344px #fff,1388px 664px #fff,895px 406px #fff,1479px 157px #fff,1441px 1157px #fff,552px 1900px #fff,516px 364px #fff,1647px 189px #fff,1427px 1071px #fff,785px 729px #fff,1080px 1710px #fff,504px 204px #fff,1177px 1622px #fff,657px 34px #fff,1296px 1099px #fff,248px 180px #fff,1212px 1568px #fff,667px 1562px #fff,695px 841px #fff,1608px 1247px #fff,751px 882px #fff,87px 167px #fff,607px 1368px #fff,1363px 1203px #fff,1836px 317px #fff,1668px 1703px #fff,830px 1154px #fff,1721px 1398px #fff,1601px 1280px #fff,976px 874px #fff,1743px 254px #fff,1020px 1815px #fff,1670px 1766px #fff,1890px 735px #fff,1379px 136px #fff,1864px 695px #fff,206px 965px #fff,1404px 1932px #fff,1923px 1360px #fff,247px 682px #fff,519px 1708px #fff,645px 750px #fff,1164px 1204px #fff,834px 323px #fff,172px 1350px #fff,213px 972px #fff,1837px 190px #fff,285px 1806px #fff,1047px 1299px #fff,1548px 825px #fff,1730px 324px #fff,1346px 1909px #fff,772px 270px #fff,345px 1190px #fff,478px 1433px #fff,1479px 25px #fff,1994px 1830px #fff,1744px 732px #fff,20px 1635px #fff,690px 1795px #fff,1594px 569px #fff,579px 245px #fff,1398px 733px #fff,408px 1352px #fff,1774px 120px #fff,1152px 1370px #fff,1698px 1810px #fff,710px 1450px #fff,665px 286px #fff,493px 1720px #fff,786px 5px #fff,637px 1140px #fff,764px 324px #fff,927px 310px #fff,938px 1424px #fff,1884px 744px #fff,913px 462px #fff,1831px 1936px #fff,1527px 249px #fff,36px 1381px #fff,1597px 581px #fff,1530px 355px #fff,949px 459px #fff,799px 828px #fff,242px 1471px #fff,654px 797px #fff,796px 594px #fff,1365px 678px #fff,752px 23px #fff,1630px 541px #fff,982px 72px #fff,1733px 1831px #fff,21px 412px #fff,775px 998px #fff,335px 1945px #fff,264px 583px #fff,158px 1311px #fff,528px 164px #fff,1978px 574px #fff,717px 1203px #fff,734px 1591px #fff,1555px 820px #fff,16px 1943px #fff,1625px 1177px #fff,1236px 690px #fff,1585px 1590px #fff,1737px 1728px #fff,721px 698px #fff,1804px 1186px #fff,166px 980px #fff,1850px 230px #fff,330px 1712px #fff,95px 797px #fff,1948px 1078px #fff,469px 939px #fff,1269px 1899px #fff,955px 1220px #fff,1137px 1075px #fff,312px 1293px #fff,986px 1762px #fff,1103px 1238px #fff,428px 1993px #fff,355px 570px #fff,977px 1836px #fff,1395px 1092px #fff,276px 913px #fff,1743px 656px #fff,773px 502px #fff,1686px 1322px #fff,1516px 1945px #fff,1334px 501px #fff,266px 156px #fff,455px 655px #fff,798px 72px #fff,1059px 1259px #fff,1402px 1687px #fff,236px 1329px #fff,1455px 786px #fff,146px 1228px #fff,1851px 823px #fff,1062px 100px #fff,1220px 953px #fff,20px 1826px #fff,36px 1063px #fff,1525px 338px #fff,790px 1521px #fff,741px 1099px #fff,288px 1489px #fff,700px 1060px #fff,390px 1071px #fff,411px 1036px #fff,1853px 1072px #fff,1446px 1085px #fff,1164px 874px #fff,924px 925px #fff,291px 271px #fff,1257px 1964px #fff,1580px 1352px #fff,1507px 1216px #fff,211px 956px #fff,985px 1195px #fff,975px 1640px #fff,518px 101px #fff,663px 1395px #fff,914px 532px #fff,145px 1320px #fff,69px 1397px #fff,982px 523px #fff,257px 725px #fff,1599px 831px #fff,1636px 1513px #fff,1250px 1158px #fff,1132px 604px #fff,183px 102px #fff,1057px 318px #fff,1247px 1835px #fff,1983px 1110px #fff,1077px 1455px #fff,921px 1770px #fff,806px 1350px #fff,1938px 1992px #fff,855px 1260px #fff,902px 1345px #fff,658px 1908px #fff,1845px 679px #fff,712px 1482px #fff,595px 950px #fff,1784px 1992px #fff,1847px 1785px #fff,691px 1004px #fff,175px 1179px #fff,1666px 1911px #fff,41px 61px #fff,971px 1080px #fff,1830px 1450px #fff,1351px 1518px #fff,1257px 99px #fff,1395px 1498px #fff,1117px 252px #fff,1779px 597px #fff,1346px 729px #fff,1108px 1144px #fff,402px 691px #fff,72px 496px #fff,1673px 1604px #fff,1497px 974px #fff,1865px 1664px #fff,88px 806px #fff,918px 77px #fff,244px 1118px #fff,256px 1820px #fff,1851px 1840px #fff,605px 1851px #fff,634px 383px #fff,865px 37px #fff,943px 1024px #fff,1951px 177px #fff,1097px 523px #fff,985px 1700px #fff,1243px 122px #fff,768px 1070px #fff,468px 194px #fff,320px 1867px #fff,1850px 185px #fff,380px 1616px #fff,468px 1294px #fff,1122px 1743px #fff,884px 299px #fff,1300px 1917px #fff,1860px 396px #fff,1270px 990px #fff,529px 733px #fff,1975px 1347px #fff,1885px 685px #fff,226px 506px #fff,651px 878px #fff,1323px 680px #fff,1284px 680px #fff,238px 1967px #fff,911px 174px #fff,1111px 521px #fff,1150px 85px #fff,794px 502px #fff,484px 1856px #fff,1809px 368px #fff,112px 953px #fff,590px 1009px #fff,1655px 311px #fff,100px 1026px #fff,1803px 352px #fff,865px 306px #fff,1077px 1019px #fff,1335px 872px #fff,1647px 1298px #fff,1233px 1387px #fff,698px 1036px #fff,659px 1860px #fff,388px 1412px #fff,1212px 458px #fff,755px 1468px #fff,696px 1654px #fff,1144px 60px #fff}#stars1:after{content:'';position:absolute;top:auto;width:1px;height:1px;background:transparent;box-shadow:779px 1331px #fff,324px 42px #fff,303px 586px #fff,1312px 276px #fff,451px 625px #fff,521px 1931px #fff,1087px 1871px #fff,36px 1546px #fff,132px 934px #fff,1698px 901px #fff,1418px 664px #fff,1448px 1157px #fff,1084px 232px #fff,347px 1776px #fff,1722px 243px #fff,1629px 835px #fff,479px 969px #fff,1231px 960px #fff,586px 384px #fff,164px 527px #fff,8px 646px #fff,1150px 1126px #fff,665px 1357px #fff,1556px 1982px #fff,1260px 1961px #fff,1675px 1741px #fff,1843px 1514px #fff,718px 1628px #fff,242px 1343px #fff,1497px 1880px #fff,1364px 230px #fff,1739px 1302px #fff,636px 959px #fff,304px 686px #fff,614px 751px #fff,1935px 816px #fff,1428px 60px #fff,355px 335px #fff,1594px 158px #fff,90px 60px #fff,1553px 162px #fff,1239px 1825px #fff,1945px 587px #fff,749px 1785px #fff,1987px 1172px #fff,1301px 1237px #fff,1039px 342px #fff,1585px 1481px #fff,995px 1048px #fff,524px 932px #fff,214px 413px #fff,1701px 1300px #fff,1037px 1613px #fff,1871px 996px #fff,1360px 1635px #fff,1110px 1313px #fff,412px 1783px #fff,1949px 177px #fff,903px 1854px #fff,700px 1936px #fff,378px 125px #fff,308px 834px #fff,1118px 962px #fff,1350px 1929px #fff,781px 1811px #fff,561px 137px #fff,757px 1148px #fff,1670px 1979px #fff,343px 739px #fff,945px 795px #fff,576px 1903px #fff,1078px 1436px #fff,1583px 450px #fff,1366px 474px #fff,297px 1873px #fff,192px 162px #fff,1624px 1633px #fff,59px 453px #fff,82px 1872px #fff,1933px 498px #fff,1966px 1974px #fff,1975px 1688px #fff,779px 314px #fff,1858px 1543px #fff,73px 1507px #fff,1693px 975px #fff,1683px 108px #fff,1768px 1654px #fff,654px 14px #fff,494px 171px #fff,1689px 1895px #fff,1660px 263px #fff,1031px 903px #fff,1203px 1393px #fff,1333px 1421px #fff,1113px 41px #fff,1206px 1645px #fff,1325px 1635px #fff,142px 388px #fff,572px 215px #fff,1535px 296px #fff,1419px 407px #fff,1379px 1003px #fff,329px 469px #fff,1791px 1652px #fff,935px 1802px #fff,1330px 1820px #fff,421px 1933px #fff,828px 365px #fff,275px 316px #fff,707px 960px #fff,1605px 1554px #fff,625px 58px #fff,717px 1697px #fff,1669px 246px #fff,1925px 322px #fff,1154px 1803px #fff,1929px 295px #fff,1248px 240px #fff,1045px 1755px #fff,166px 942px #fff,1888px 1773px #fff,678px 1963px #fff,1370px 569px #fff,1974px 1400px #fff,1786px 460px #fff,51px 307px #fff,784px 1400px #fff,730px 1258px #fff,1712px 393px #fff,416px 170px #fff,1797px 1932px #fff,572px 219px #fff,1557px 1856px #fff,218px 8px #fff,348px 1334px #fff,469px 413px #fff,385px 1738px #fff,1357px 1818px #fff,240px 942px #fff,248px 1847px #fff,1535px 806px #fff,236px 1514px #fff,1429px 1556px #fff,73px 1633px #fff,1398px 1121px #fff,671px 1301px #fff,1404px 1663px #fff,740px 1018px #fff,1600px 377px #fff,785px 514px #fff,112px 1084px #fff,1915px 1887px #fff,1463px 1848px #fff,687px 1115px #fff,1268px 1768px #fff,1729px 1425px #fff,1284px 1022px #fff,801px 974px #fff,1975px 1317px #fff,1354px 834px #fff,1446px 1484px #fff,1283px 1786px #fff,11px 523px #fff,1842px 236px #fff,1355px 654px #fff,429px 7px #fff,1033px 1128px #fff,157px 297px #fff,545px 635px #fff,52px 1080px #fff,827px 1520px #fff,1121px 490px #fff,9px 309px #fff,1744px 1586px #fff,1014px 417px #fff,1534px 524px #fff,958px 552px #fff,1403px 1496px #fff,387px 703px #fff,1522px 548px #fff,1355px 282px #fff,1532px 601px #fff,1838px 790px #fff,290px 259px #fff,295px 598px #fff,1601px 539px #fff,1561px 1272px #fff,34px 1922px #fff,1024px 543px #fff,467px 369px #fff,722px 333px #fff,1976px 1255px #fff,766px 983px #fff,1582px 1285px #fff,12px 512px #fff,617px 1410px #fff,682px 577px #fff,1334px 1438px #fff,439px 327px #fff,1617px 1661px #fff,673px 129px #fff,794px 941px #fff,1386px 1902px #fff,37px 1353px #fff,1467px 1353px #fff,416px 18px #fff,187px 344px #fff,200px 1898px #fff,1491px 1619px #fff,811px 347px #fff,924px 1827px #fff,945px 217px #fff,1735px 1228px #fff,379px 1890px #fff,79px 761px #fff,825px 1837px #fff,1980px 1558px #fff,1308px 1573px #fff,1488px 1726px #fff,382px 1208px #fff,522px 595px #fff,1277px 1898px #fff,354px 552px #fff,161px 1784px #fff,614px 251px #fff,526px 1576px #fff,17px 212px #fff,179px 996px #fff,467px 1208px #fff,1944px 1838px #fff,1140px 1093px #fff,858px 1007px #fff,200px 1064px #fff,423px 1964px #fff,1945px 439px #fff,1377px 689px #fff,1120px 1437px #fff,1876px 668px #fff,907px 1324px #fff,343px 1976px #fff,1816px 1501px #fff,1849px 177px #fff,647px 91px #fff,1984px 1012px #fff,1336px 1300px #fff,128px 648px #fff,305px 1060px #fff,1324px 826px #fff,1263px 1314px #fff,1801px 629px #fff,1614px 1555px #fff,1634px 90px #fff,1603px 452px #fff,891px 1984px #fff,1556px 1906px #fff,121px 68px #fff,1676px 1714px #fff,516px 936px #fff,1947px 1492px #fff,1455px 1519px #fff,45px 602px #fff,205px 1039px #fff,793px 172px #fff,1562px 1739px #fff,1056px 110px #fff,1512px 379px #fff,1795px 1621px #fff,1848px 607px #fff,262px 1719px #fff,477px 991px #fff,483px 883px #fff,1239px 1197px #fff,1496px 647px #fff,1649px 25px #fff,1491px 1946px #fff,119px 996px #fff,179px 1472px #fff,1341px 808px #fff,1565px 1700px #fff,407px 1544px #fff,1754px 357px #fff,1288px 981px #fff,902px 1997px #fff,1755px 1668px #fff,186px 877px #fff,1202px 1882px #fff,461px 1213px #fff,1400px 748px #fff,1969px 1899px #fff,809px 522px #fff,514px 1219px #fff,374px 275px #fff,938px 1973px #fff,357px 552px #fff,144px 1722px #fff,1572px 912px #fff,402px 1858px #fff,1544px 1195px #fff,667px 1257px #fff,727px 1496px #fff,993px 232px #fff,1772px 313px #fff,1040px 1590px #fff,1204px 1973px #fff,1268px 79px #fff,1555px 1048px #fff,986px 1707px #fff,978px 1710px #fff,713px 360px #fff,407px 863px #fff,461px 736px #fff,284px 1608px #fff,103px 430px #fff,1283px 1319px #fff,977px 1186px #fff,1966px 1516px #fff,1287px 1129px #fff,70px 1098px #fff,1189px 889px #fff,1126px 1734px #fff,309px 1292px #fff,879px 764px #fff,65px 473px #fff,1003px 1959px #fff,658px 791px #fff,402px 1576px #fff,35px 622px #fff,529px 1589px #fff,164px 666px #fff,1876px 1290px #fff,1541px 526px #fff,270px 1297px #fff,440px 865px #fff,1500px 802px #fff,182px 1754px #fff,1264px 892px #fff,272px 1249px #fff,1289px 1535px #fff,190px 1646px #fff,955px 242px #fff,1456px 1597px #fff,1727px 1983px #fff,635px 801px #fff,226px 455px #fff,1396px 1710px #fff,849px 1863px #fff,237px 1264px #fff,839px 140px #fff,1122px 735px #fff,1280px 15px #fff,1318px 242px #fff,1819px 1148px #fff,333px 1392px #fff,1949px 553px #fff,1878px 1332px #fff,467px 548px #fff,1812px 1082px #fff,1067px 193px #fff,243px 156px #fff,483px 1616px #fff,1714px 933px #fff,759px 1800px #fff,1822px 995px #fff,1877px 572px #fff,581px 1084px #fff,107px 732px #fff,642px 1837px #fff,166px 1493px #fff,1555px 198px #fff,819px 307px #fff,947px 345px #fff,827px 224px #fff,927px 1394px #fff,540px 467px #fff,1093px 405px #fff,1140px 927px #fff,130px 529px #fff,33px 1980px #fff,1147px 1663px #fff,1616px 1436px #fff,528px 710px #fff,798px 1100px #fff,505px 1480px #fff,899px 641px #fff,1909px 1949px #fff,1311px 964px #fff,979px 1301px #fff,1393px 969px #fff,1793px 1886px #fff,292px 357px #fff,1196px 1718px #fff,1290px 1994px #fff,537px 1973px #fff,1181px 1674px #fff,1740px 1566px #fff,1307px 265px #fff,922px 522px #fff,1892px 472px #fff,384px 1746px #fff,392px 1098px #fff,647px 548px #fff,390px 1498px #fff,1246px 138px #fff,730px 876px #fff,192px 1472px #fff,1790px 1789px #fff,928px 311px #fff,1253px 1647px #fff,747px 1921px #fff,1561px 1025px #fff,1533px 1292px #fff,1985px 195px #fff,728px 729px #fff,1712px 1936px #fff,512px 1717px #fff,1528px 483px #fff,313px 1642px #fff,281px 1849px #fff,1212px 799px #fff,435px 1191px #fff,1422px 611px #fff,1718px 1964px #fff,411px 944px #fff,210px 636px #fff,1502px 1295px #fff,1434px 349px #fff,769px 60px #fff,747px 1053px #fff,789px 504px #fff,1436px 1264px #fff,1893px 1225px #fff,1394px 1788px #fff,1108px 1317px #fff,1673px 1395px #fff,854px 1010px #fff,1705px 80px #fff,1858px 148px #fff,1729px 344px #fff,1388px 664px #fff,895px 406px #fff,1479px 157px #fff,1441px 1157px #fff,552px 1900px #fff,516px 364px #fff,1647px 189px #fff,1427px 1071px #fff,785px 729px #fff,1080px 1710px #fff,504px 204px #fff,1177px 1622px #fff,657px 34px #fff,1296px 1099px #fff,248px 180px #fff,1212px 1568px #fff,667px 1562px #fff,695px 841px #fff,1608px 1247px #fff,751px 882px #fff,87px 167px #fff,607px 1368px #fff,1363px 1203px #fff,1836px 317px #fff,1668px 1703px #fff,830px 1154px #fff,1721px 1398px #fff,1601px 1280px #fff,976px 874px #fff,1743px 254px #fff,1020px 1815px #fff,1670px 1766px #fff,1890px 735px #fff,1379px 136px #fff,1864px 695px #fff,206px 965px #fff,1404px 1932px #fff,1923px 1360px #fff,247px 682px #fff,519px 1708px #fff,645px 750px #fff,1164px 1204px #fff,834px 323px #fff,172px 1350px #fff,213px 972px #fff,1837px 190px #fff,285px 1806px #fff,1047px 1299px #fff,1548px 825px #fff,1730px 324px #fff,1346px 1909px #fff,772px 270px #fff,345px 1190px #fff,478px 1433px #fff,1479px 25px #fff,1994px 1830px #fff,1744px 732px #fff,20px 1635px #fff,690px 1795px #fff,1594px 569px #fff,579px 245px #fff,1398px 733px #fff,408px 1352px #fff,1774px 120px #fff,1152px 1370px #fff,1698px 1810px #fff,710px 1450px #fff,665px 286px #fff,493px 1720px #fff,786px 5px #fff,637px 1140px #fff,764px 324px #fff,927px 310px #fff,938px 1424px #fff,1884px 744px #fff,913px 462px #fff,1831px 1936px #fff,1527px 249px #fff,36px 1381px #fff,1597px 581px #fff,1530px 355px #fff,949px 459px #fff,799px 828px #fff,242px 1471px #fff,654px 797px #fff,796px 594px #fff,1365px 678px #fff,752px 23px #fff,1630px 541px #fff,982px 72px #fff,1733px 1831px #fff,21px 412px #fff,775px 998px #fff,335px 1945px #fff,264px 583px #fff,158px 1311px #fff,528px 164px #fff,1978px 574px #fff,717px 1203px #fff,734px 1591px #fff,1555px 820px #fff,16px 1943px #fff,1625px 1177px #fff,1236px 690px #fff,1585px 1590px #fff,1737px 1728px #fff,721px 698px #fff,1804px 1186px #fff,166px 980px #fff,1850px 230px #fff,330px 1712px #fff,95px 797px #fff,1948px 1078px #fff,469px 939px #fff,1269px 1899px #fff,955px 1220px #fff,1137px 1075px #fff,312px 1293px #fff,986px 1762px #fff,1103px 1238px #fff,428px 1993px #fff,355px 570px #fff,977px 1836px #fff,1395px 1092px #fff,276px 913px #fff,1743px 656px #fff,773px 502px #fff,1686px 1322px #fff,1516px 1945px #fff,1334px 501px #fff,266px 156px #fff,455px 655px #fff,798px 72px #fff,1059px 1259px #fff,1402px 1687px #fff,236px 1329px #fff,1455px 786px #fff,146px 1228px #fff,1851px 823px #fff,1062px 100px #fff,1220px 953px #fff,20px 1826px #fff,36px 1063px #fff,1525px 338px #fff,790px 1521px #fff,741px 1099px #fff,288px 1489px #fff,700px 1060px #fff,390px 1071px #fff,411px 1036px #fff,1853px 1072px #fff,1446px 1085px #fff,1164px 874px #fff,924px 925px #fff,291px 271px #fff,1257px 1964px #fff,1580px 1352px #fff,1507px 1216px #fff,211px 956px #fff,985px 1195px #fff,975px 1640px #fff,518px 101px #fff,663px 1395px #fff,914px 532px #fff,145px 1320px #fff,69px 1397px #fff,982px 523px #fff,257px 725px #fff,1599px 831px #fff,1636px 1513px #fff,1250px 1158px #fff,1132px 604px #fff,183px 102px #fff,1057px 318px #fff,1247px 1835px #fff,1983px 1110px #fff,1077px 1455px #fff,921px 1770px #fff,806px 1350px #fff,1938px 1992px #fff,855px 1260px #fff,902px 1345px #fff,658px 1908px #fff,1845px 679px #fff,712px 1482px #fff,595px 950px #fff,1784px 1992px #fff,1847px 1785px #fff,691px 1004px #fff,175px 1179px #fff,1666px 1911px #fff,41px 61px #fff,971px 1080px #fff,1830px 1450px #fff,1351px 1518px #fff,1257px 99px #fff,1395px 1498px #fff,1117px 252px #fff,1779px 597px #fff,1346px 729px #fff,1108px 1144px #fff,402px 691px #fff,72px 496px #fff,1673px 1604px #fff,1497px 974px #fff,1865px 1664px #fff,88px 806px #fff,918px 77px #fff,244px 1118px #fff,256px 1820px #fff,1851px 1840px #fff,605px 1851px #fff,634px 383px #fff,865px 37px #fff,943px 1024px #fff,1951px 177px #fff,1097px 523px #fff,985px 1700px #fff,1243px 122px #fff,768px 1070px #fff,468px 194px #fff,320px 1867px #fff,1850px 185px #fff,380px 1616px #fff,468px 1294px #fff,1122px 1743px #fff,884px 299px #fff,1300px 1917px #fff,1860px 396px #fff,1270px 990px #fff,529px 733px #fff,1975px 1347px #fff,1885px 685px #fff,226px 506px #fff,651px 878px #fff,1323px 680px #fff,1284px 680px #fff,238px 1967px #fff,911px 174px #fff,1111px 521px #fff,1150px 85px #fff,794px 502px #fff,484px 1856px #fff,1809px 368px #fff,112px 953px #fff,590px 1009px #fff,1655px 311px #fff,100px 1026px #fff,1803px 352px #fff,865px 306px #fff,1077px 1019px #fff,1335px 872px #fff,1647px 1298px #fff,1233px 1387px #fff,698px 1036px #fff,659px 1860px #fff,388px 1412px #fff,1212px 458px #fff,755px 1468px #fff,696px 1654px #fff,1144px 60px #fff}#stars2{width:2px;height:2px;background:transparent;animation:animStar 180s linear infinite;box-shadow:1448px 320px #fff,1775px 1663px #fff,332px 1364px #fff,878px 340px #fff,569px 1832px #fff,1422px 1684px #fff,1946px 1907px #fff,121px 979px #fff,1044px 1069px #fff,463px 381px #fff,423px 112px #fff,523px 1179px #fff,779px 654px #fff,1398px 694px #fff,1085px 1464px #fff,1599px 1869px #fff,801px 1882px #fff,779px 1231px #fff,552px 932px #fff,1057px 1196px #fff,282px 1280px #fff,496px 1986px #fff,1833px 1120px #fff,1802px 1293px #fff,6px 1696px #fff,412px 1902px #fff,605px 438px #fff,24px 1212px #fff,234px 1320px #fff,544px 344px #fff,1107px 170px #fff,1603px 196px #fff,905px 648px #fff,68px 1458px #fff,649px 1969px #fff,744px 675px #fff,1127px 478px #fff,714px 1814px #fff,1486px 526px #fff,270px 1636px #fff,1931px 149px #fff,1807px 378px #fff,8px 390px #fff,1415px 699px #fff,1473px 1211px #fff,1590px 141px #fff,270px 1705px #fff,69px 1423px #fff,1108px 1053px #fff,1946px 128px #fff,371px 371px #fff,1490px 220px #fff,357px 1885px #fff,363px 363px #fff,1896px 1256px #fff,1979px 1050px #fff,947px 1342px #fff,1754px 242px #fff,514px 974px #fff,65px 1477px #fff,1840px 547px #fff,950px 695px #fff,459px 1150px #fff,1124px 1502px #fff,481px 940px #fff,680px 839px #fff,797px 1169px #fff,1977px 1491px #fff,734px 1724px #fff,210px 298px #fff,816px 628px #fff,686px 770px #fff,1721px 267px #fff,1663px 511px #fff,1481px 1141px #fff,582px 248px #fff,1308px 953px #fff,628px 657px #fff,897px 1535px #fff,270px 931px #fff,791px 467px #fff,1336px 1732px #fff,1013px 1653px #fff,1911px 956px #fff,587px 816px #fff,83px 456px #fff,930px 1478px #fff,1587px 1694px #fff,614px 1200px #fff,302px 1782px #fff,1711px 1432px #fff,443px 904px #fff,1666px 714px #fff,1588px 1167px #fff,273px 1075px #fff,1679px 461px #fff,721px 664px #fff,1202px 10px #fff,166px 1126px #fff,331px 1628px #fff,430px 1565px #fff,1585px 509px #fff,640px 38px #fff,822px 837px #fff,1760px 1664px #fff,1122px 1458px #fff,398px 131px #fff,689px 285px #fff,460px 652px #fff,1627px 365px #fff,348px 1648px #fff,819px 1946px #fff,981px 1917px #fff,323px 76px #fff,979px 684px #fff,887px 536px #fff,1348px 1596px #fff,1055px 666px #fff,1402px 1797px #fff,1300px 1055px #fff,937px 238px #fff,1474px 1815px #fff,1144px 1710px #fff,1629px 1087px #fff,911px 919px #fff,771px 819px #fff,403px 720px #fff,163px 736px #fff,1062px 238px #fff,1774px 818px #fff,1874px 1178px #fff,1177px 699px #fff,1244px 1244px #fff,1371px 58px #fff,564px 1515px #fff,1824px 487px #fff,929px 702px #fff,394px 1348px #fff,1161px 641px #fff,219px 1841px #fff,358px 941px #fff,140px 1759px #fff,1019px 1345px #fff,274px 436px #fff,1433px 1605px #fff,1798px 1426px #fff,294px 1848px #fff,1681px 1877px #fff,1344px 1824px #fff,1439px 1632px #fff,161px 1012px #fff,1308px 588px #fff,1789px 582px #fff,721px 1910px #fff,318px 218px #fff,607px 319px #fff,495px 535px #fff,1552px 1575px #fff,1562px 67px #fff,403px 926px #fff,1096px 1800px #fff,1814px 1709px #fff,1882px 1831px #fff,533px 46px #fff,823px 969px #fff,530px 165px #fff,1030px 352px #fff,1681px 313px #fff,338px 115px #fff,1607px 211px #fff,1718px 1184px #fff,1589px 659px #fff,278px 355px #fff,464px 1464px #fff,1165px 277px #fff,950px 694px #fff,1746px 293px #fff,793px 911px #fff,528px 773px #fff,1883px 1694px #fff,748px 182px #fff,1924px 1531px #fff,100px 636px #fff,1473px 1445px #fff,1264px 1244px #fff,850px 1377px #fff,987px 1976px #fff,933px 1761px #fff,922px 1270px #fff,500px 396px #fff,1324px 8px #fff,1967px 1814px #fff,1072px 1401px #fff,961px 37px #fff,156px 81px #fff,1915px 502px #fff,1076px 1846px #fff,152px 1669px #fff,986px 1529px #fff,1667px 1137px #fff}#stars2:after{content:'';position:absolute;top:auto;width:2px;height:2px;background:transparent;box-shadow:1448px 320px #fff,1775px 1663px #fff,332px 1364px #fff,878px 340px #fff,569px 1832px #fff,1422px 1684px #fff,1946px 1907px #fff,121px 979px #fff,1044px 1069px #fff,463px 381px #fff,423px 112px #fff,523px 1179px #fff,779px 654px #fff,1398px 694px #fff,1085px 1464px #fff,1599px 1869px #fff,801px 1882px #fff,779px 1231px #fff,552px 932px #fff,1057px 1196px #fff,282px 1280px #fff,496px 1986px #fff,1833px 1120px #fff,1802px 1293px #fff,6px 1696px #fff,412px 1902px #fff,605px 438px #fff,24px 1212px #fff,234px 1320px #fff,544px 344px #fff,1107px 170px #fff,1603px 196px #fff,905px 648px #fff,68px 1458px #fff,649px 1969px #fff,744px 675px #fff,1127px 478px #fff,714px 1814px #fff,1486px 526px #fff,270px 1636px #fff,1931px 149px #fff,1807px 378px #fff,8px 390px #fff,1415px 699px #fff,1473px 1211px #fff,1590px 141px #fff,270px 1705px #fff,69px 1423px #fff,1108px 1053px #fff,1946px 128px #fff,371px 371px #fff,1490px 220px #fff,357px 1885px #fff,363px 363px #fff,1896px 1256px #fff,1979px 1050px #fff,947px 1342px #fff,1754px 242px #fff,514px 974px #fff,65px 1477px #fff,1840px 547px #fff,950px 695px #fff,459px 1150px #fff,1124px 1502px #fff,481px 940px #fff,680px 839px #fff,797px 1169px #fff,1977px 1491px #fff,734px 1724px #fff,210px 298px #fff,816px 628px #fff,686px 770px #fff,1721px 267px #fff,1663px 511px #fff,1481px 1141px #fff,582px 248px #fff,1308px 953px #fff,628px 657px #fff,897px 1535px #fff,270px 931px #fff,791px 467px #fff,1336px 1732px #fff,1013px 1653px #fff,1911px 956px #fff,587px 816px #fff,83px 456px #fff,930px 1478px #fff,1587px 1694px #fff,614px 1200px #fff,302px 1782px #fff,1711px 1432px #fff,443px 904px #fff,1666px 714px #fff,1588px 1167px #fff,273px 1075px #fff,1679px 461px #fff,721px 664px #fff,1202px 10px #fff,166px 1126px #fff,331px 1628px #fff,430px 1565px #fff,1585px 509px #fff,640px 38px #fff,822px 837px #fff,1760px 1664px #fff,1122px 1458px #fff,398px 131px #fff,689px 285px #fff,460px 652px #fff,1627px 365px #fff,348px 1648px #fff,819px 1946px #fff,981px 1917px #fff,323px 76px #fff,979px 684px #fff,887px 536px #fff,1348px 1596px #fff,1055px 666px #fff,1402px 1797px #fff,1300px 1055px #fff,937px 238px #fff,1474px 1815px #fff,1144px 1710px #fff,1629px 1087px #fff,911px 919px #fff,771px 819px #fff,403px 720px #fff,163px 736px #fff,1062px 238px #fff,1774px 818px #fff,1874px 1178px #fff,1177px 699px #fff,1244px 1244px #fff,1371px 58px #fff,564px 1515px #fff,1824px 487px #fff,929px 702px #fff,394px 1348px #fff,1161px 641px #fff,219px 1841px #fff,358px 941px #fff,140px 1759px #fff,1019px 1345px #fff,274px 436px #fff,1433px 1605px #fff,1798px 1426px #fff,294px 1848px #fff,1681px 1877px #fff,1344px 1824px #fff,1439px 1632px #fff,161px 1012px #fff,1308px 588px #fff,1789px 582px #fff,721px 1910px #fff,318px 218px #fff,607px 319px #fff,495px 535px #fff,1552px 1575px #fff,1562px 67px #fff,403px 926px #fff,1096px 1800px #fff,1814px 1709px #fff,1882px 1831px #fff,533px 46px #fff,823px 969px #fff,530px 165px #fff,1030px 352px #fff,1681px 313px #fff,338px 115px #fff,1607px 211px #fff,1718px 1184px #fff,1589px 659px #fff,278px 355px #fff,464px 1464px #fff,1165px 277px #fff,950px 694px #fff,1746px 293px #fff,793px 911px #fff,528px 773px #fff,1883px 1694px #fff,748px 182px #fff,1924px 1531px #fff,100px 636px #fff,1473px 1445px #fff,1264px 1244px #fff,850px 1377px #fff,987px 1976px #fff,933px 1761px #fff,922px 1270px #fff,500px 396px #fff,1324px 8px #fff,1967px 1814px #fff,1072px 1401px #fff,961px 37px #fff,156px 81px #fff,1915px 502px #fff,1076px 1846px #fff,152px 1669px #fff,986px 1529px #fff,1667px 1137px #fff}#stars3{width:3px;height:3px;background:transparent;animation:animStar 240s linear infinite;box-shadow:387px 1878px #fff,760px 1564px #fff,1487px 999px #fff,948px 1828px #fff,1977px 1001px #fff,1284px 1963px #fff,656px 284px #fff,1268px 1635px #fff,1820px 598px #fff,642px 1900px #fff,296px 57px #fff,921px 1620px #fff,476px 1858px #fff,658px 613px #fff,1171px 1363px #fff,1419px 283px #fff,1037px 731px #fff,503px 663px #fff,1562px 463px #fff,383px 1197px #fff,1171px 1233px #fff,876px 1768px #fff,856px 1615px #fff,1375px 1924px #fff,1725px 918px #fff,952px 119px #fff,768px 1212px #fff,992px 1462px #fff,1929px 717px #fff,1947px 755px #fff,1818px 1123px #fff,1896px 1672px #fff,460px 198px #fff,256px 271px #fff,752px 544px #fff,1222px 1859px #fff,1851px 443px #fff,313px 1858px #fff,709px 446px #fff,1546px 697px #fff,674px 1155px #fff,1112px 130px #fff,355px 1790px #fff,1496px 974px #fff,1696px 480px #fff,1316px 1265px #fff,1645px 1063px #fff,1182px 237px #fff,427px 1582px #fff,859px 253px #fff,458px 939px #fff,1517px 1644px #fff,1943px 60px #fff,212px 1650px #fff,966px 1786px #fff,473px 712px #fff,130px 76px #fff,1417px 1186px #fff,909px 1580px #fff,1913px 762px #fff,204px 1143px #fff,1998px 1057px #fff,1468px 1301px #fff,144px 1676px #fff,21px 1601px #fff,382px 1362px #fff,912px 753px #fff,1488px 1405px #fff,802px 156px #fff,174px 550px #fff,338px 1366px #fff,1197px 774px #fff,602px 486px #fff,682px 1877px #fff,348px 1503px #fff,407px 1139px #fff,950px 1400px #fff,922px 1139px #fff,1697px 293px #fff,1238px 1281px #fff,1038px 1197px #fff,376px 1889px #fff,1255px 1680px #fff,1008px 1316px #fff,1538px 1447px #fff,1186px 874px #fff,1967px 640px #fff,1341px 19px #fff,29px 1732px #fff,16px 1650px #fff,1021px 1075px #fff,723px 424px #fff,1175px 41px #fff,494px 1957px #fff,1296px 431px #fff,175px 1507px #fff,831px 121px #fff,498px 1947px #fff,617px 880px #fff,240px 403px #fff}#stars3:after{content:'';position:absolute;top:auto;width:3px;height:3px;background:transparent;box-shadow:387px 1878px #fff,760px 1564px #fff,1487px 999px #fff,948px 1828px #fff,1977px 1001px #fff,1284px 1963px #fff,656px 284px #fff,1268px 1635px #fff,1820px 598px #fff,642px 1900px #fff,296px 57px #fff,921px 1620px #fff,476px 1858px #fff,658px 613px #fff,1171px 1363px #fff,1419px 283px #fff,1037px 731px #fff,503px 663px #fff,1562px 463px #fff,383px 1197px #fff,1171px 1233px #fff,876px 1768px #fff,856px 1615px #fff,1375px 1924px #fff,1725px 918px #fff,952px 119px #fff,768px 1212px #fff,992px 1462px #fff,1929px 717px #fff,1947px 755px #fff,1818px 1123px #fff,1896px 1672px #fff,460px 198px #fff,256px 271px #fff,752px 544px #fff,1222px 1859px #fff,1851px 443px #fff,313px 1858px #fff,709px 446px #fff,1546px 697px #fff,674px 1155px #fff,1112px 130px #fff,355px 1790px #fff,1496px 974px #fff,1696px 480px #fff,1316px 1265px #fff,1645px 1063px #fff,1182px 237px #fff,427px 1582px #fff,859px 253px #fff,458px 939px #fff,1517px 1644px #fff,1943px 60px #fff,212px 1650px #fff,966px 1786px #fff,473px 712px #fff,130px 76px #fff,1417px 1186px #fff,909px 1580px #fff,1913px 762px #fff,204px 1143px #fff,1998px 1057px #fff,1468px 1301px #fff,144px 1676px #fff,21px 1601px #fff,382px 1362px #fff,912px 753px #fff,1488px 1405px #fff,802px 156px #fff,174px 550px #fff,338px 1366px #fff,1197px 774px #fff,602px 486px #fff,682px 1877px #fff,348px 1503px #fff,407px 1139px #fff,950px 1400px #fff,922px 1139px #fff,1697px 293px #fff,1238px 1281px #fff,1038px 1197px #fff,376px 1889px #fff,1255px 1680px #fff,1008px 1316px #fff,1538px 1447px #fff,1186px 874px #fff,1967px 640px #fff,1341px 19px #fff,29px 1732px #fff,16px 1650px #fff,1021px 1075px #fff,723px 424px #fff,1175px 41px #fff,494px 1957px #fff,1296px 431px #fff,175px 1507px #fff,831px 121px #fff,498px 1947px #fff,617px 880px #fff,240px 403px #fff}@keyframes animStar{from{transform:translateY(0px)}to{transform:translateY(-2000px)}}</style>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GhostGhosts - Menu Interativo e Arcade</title>
+  <link rel="icon" href="ghost/TorreDeGhostGhostAzul.png" type="image/png">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    ::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #050608;
+      image-rendering: pixelated;
+      user-select: none;
+      font-family: "Segoe UI", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    #container-jogo {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      background: linear-gradient(to bottom, #0560e7, #ffba6c, #ffd139, #ffe8b7, #ffffff);
+      overflow: hidden;
+    }
+
+    body.paused-motion .nuvem,
+    body.paused-motion .montanha-1,
+    body.paused-motion .montanha-2,
+    body.paused-motion .montanhass-1,
+    body.paused-motion .montanhass-2,
+    body.paused-motion .graminhaa-1,
+    body.paused-motion .graminhaa-2,
+    body.paused-motion .chao-1,
+    body.paused-motion .chao-2,
+    body.paused-motion .trem,
+    body.paused-motion .arvore,
+    body.paused-motion .poste,
+    body.paused-motion .mf,
+    body.paused-motion .base,
+    body.paused-motion .navezinha,
+    body.paused-motion .bandeirinha,
+    body.paused-motion .bandeirinhaM,
+    body.paused-motion .filtroO {
+      animation-play-state: paused !important;
+    }
+
+    .animated-background {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #stars1 {
+      width: 1px;
+      height: 1px;
+      background: transparent;
+      animation: animStar 120s linear infinite;
+      box-shadow: 77px 133px #fff, 324px 42px #fff, 586px 120px #fff, 912px 76px #fff, 1180px 140px #fff, 1340px 55px #fff, 145px 93px #fff, 698px 90px #fff, 1084px 23px #fff, 479px 69px #fff, 1231px 96px #fff, 210px 140px #fff, 780px 180px #fff, 1020px 160px #fff, 1390px 115px #fff;
+    }
+
+    #stars2 {
+      width: 2px;
+      height: 2px;
+      background: transparent;
+      animation: animStar 180s linear infinite;
+      box-shadow: 144px 32px #fff, 475px 163px #fff, 832px 64px #fff, 1178px 40px #fff, 1290px 132px #fff, 340px 110px #fff, 650px 44px #fff, 960px 128px #fff;
+    }
+
+    #stars3 {
+      width: 3px;
+      height: 3px;
+      background: transparent;
+      animation: animStar 240s linear infinite;
+      box-shadow: 287px 78px #fff, 760px 54px #fff, 1120px 99px #fff, 510px 148px #fff, 1360px 42px #fff;
+    }
+
+    .fooog {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to bottom, #0000, #ffba6c99, #2c8be4, #ffd139, #0000);
+    }
+
+    .planodefundoo {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background-image: url("ghost/FundoMontanhas.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+
+    .planodefundoo::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, #0000, #0000, #ffba6c44, #ffd13999);
+    }
+
+    .navezinha {
+      pointer-events: none;
+      position: absolute;
+      top: 48px;
+      height: 70px;
+      width: 70px;
+      z-index: 3;
+      animation: moverNuvens 180s linear infinite;
+      opacity: 0.72;
+    }
+
+    .navezinha img {
+      width: 100%;
+      transform: rotate(-25deg);
+    }
+
+    .nuvem {
+      position: absolute;
+      width: 200px;
+      height: 150px;
+      z-index: 3;
+      pointer-events: none;
+      background-image: url("ghost/nuvem001.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      animation: moverNuvens 80s linear infinite;
+    }
+
+    .bandeirinha,
+    .bandeirinhaM {
+      pointer-events: none;
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      z-index: 3;
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 359px;
+      animation: moverPoste 161s linear infinite;
+    }
+
+    .bandeirinha {
+      background-image: url("ghost/bandeira.apng");
+      margin-left: 240px;
+    }
+
+    .bandeirinhaM {
+      background-image: url("ghost/Bandeira-mago.gif");
+      margin-left: 960px;
+    }
+
+    .montanhass {
+      pointer-events: none;
+      position: absolute;
+      width: 1920px;
+      height: 382px;
+      z-index: 3;
+      background-image: url("ghost/montanhas.png");
+      background-size: contain;
+      bottom: 120px;
+    }
+
+    .montanhass-1 { animation: moverChao1 80s linear infinite; }
+    .montanhass-2 { animation: moverChao2 80s linear infinite; }
+
+    .trem {
+      position: absolute;
+      width: 7000px;
+      height: 150px;
+      z-index: 4;
+      pointer-events: none;
+      background-image: url("ghost/TremCPTM.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 330px;
+      animation: moverTrem 42s linear infinite;
+    }
+
+    .trem::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background-image: url("ghost/BaseZ.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 125px;
+      left: 3800px;
+    }
+
+    .trem::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background-image: url("ghost/Base002.gif");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 125px;
+      left: 4000px;
+    }
+
+    .montanha {
+      position: absolute;
+      width: 1920px;
+      height: 300px;
+      z-index: 4;
+      pointer-events: none;
+      background-image: url("ghost/vigat.png");
+      background-repeat: repeat-x;
+      background-size: contain;
+      bottom: 60px;
+    }
+
+    .montanha::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, #0000, #07660f71);
+    }
+
+    .montanha-1 { animation: moverMontanhas1 20s linear infinite; }
+    .montanha-2 { animation: moverMontanhas2 20s linear infinite; }
+
+    .graminhaa {
+      pointer-events: none;
+      position: absolute;
+      width: 1920px;
+      height: 200px;
+      z-index: 5;
+      background-image: url("ghost/GramaFolhas000.png");
+      background-repeat: repeat-x;
+      background-size: contain;
+      bottom: 70px;
+    }
+
+    .graminhaa-1 { animation: moverChao1 11s linear infinite; }
+    .graminhaa-2 { animation: moverChao2 11s linear infinite; }
+
+    .arvore {
+      position: absolute;
+      width: 150px;
+      height: 300px;
+      z-index: 5;
+      pointer-events: none;
+      background-image: url("ghost/TorreDeGhostGhostAzul.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 110px;
+      animation: moverArvores 15s linear infinite;
+    }
+
+    .poste {
+      pointer-events: none;
+      position: absolute;
+      width: 200px;
+      height: 400px;
+      z-index: 6;
+      background-image: url("ghost/postehd.png");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 65px;
+      animation: moverPoste 10s linear infinite;
+    }
+
+    .mf {
+      pointer-events: none;
+      position: absolute;
+      width: 200px;
+      height: 100px;
+      z-index: 6;
+      background-image: url("ghost/MuntanhaFlutuante.gif");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 330px;
+      left: 150px;
+      animation: moverMF 2s infinite;
+    }
+
+    .mf::before {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background-image: url("ghost/BaseAkatsuki.gif");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 59px;
+      left: 30px;
+    }
+
+    .mf::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background-image: url("ghost/PetBaseNave.gif");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 120px;
+      left: 0;
+      animation: moverMF 3s infinite;
+    }
+
+    .mf-tocha::before {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background-image: url("ghost/Tocha.gif");
+      background-repeat: no-repeat;
+      background-size: contain;
+      bottom: 100px;
+      left: -20px;
+    }
+
+    .chao {
+      pointer-events: none;
+      position: absolute;
+      width: 1920px;
+      height: 90px;
+      z-index: 7;
+      background-image: url("ghost/Grama.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      bottom: 0;
+    }
+
+    .chao::after {
+      content: "";
+      position: absolute;
+      width: 1920px;
+      height: 120px;
+      background-image: url("ghost/GramaFolhas.png");
+      background-repeat: repeat-x;
+      background-size: contain;
+      bottom: 90px;
+    }
+
+    .chao-1 { animation: moverChao1 5s linear infinite; }
+    .chao-2 { animation: moverChao2 5s linear infinite; }
+
+    .base {
+      pointer-events: none;
+      position: absolute;
+      bottom: 50px;
+      left: 50px;
+      width: 200px;
+      height: 200px;
+      z-index: 8;
+      animation: puloBase 1s infinite;
+    }
+
+    .base img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .filtroO {
+      position: absolute;
+      height: 150vh;
+      margin-top: -200px;
+      margin-left: -100px;
+      width: 150%;
+      pointer-events: none;
+      background: #ffba6c10;
+      z-index: 12;
+      background-image: url("ghost/noisy.png");
+      opacity: 0.45;
+      animation: particulass 0.17s infinite;
+    }
+
+    .filtroO.off {
+      display: none;
+    }
+
+    /* HUD Principal sempre acima dos sprites (z-index 20) */
+    .HUD {
+      display: grid;
+      justify-content: center;
+      align-items: start;
+      grid-template-rows: auto 1fr;
+      position: absolute;
+      top: 90px;
+      bottom: 90px;
+      right: 60px;
+      width: 520px;
+      max-width: calc(100vw - 32px);
+      z-index: 20;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.42);
+      border: 4px solid #0f0a00;
+      background: linear-gradient(135deg, #08f8, #fb03, #fb03, #2af3, #4fd3, #4fd3, #4a884f);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      animation: fadeIn 1.1s ease-out;
+    }
+
+    .HUD.collapsed {
+      display: none;
+    }
+
+    .HUD > img {
+      pointer-events: none;
+      display: block;
+      margin: -95px auto 0;
+      width: 280px;
+      height: auto;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+      width: 100%;
+    }
+
+    .menu-item {
+      padding: 8px 6px;
+      border-radius: 0;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(180, 180, 180, 0.65));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 92px;
+      font-family: inherit;
+    }
+
+    .menu-item img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: brightness(0.8) saturate(0.2);
+      transition: filter 0.25s ease;
+    }
+
+    .menu-item:hover,
+    .menu-item:focus-visible {
+      background: linear-gradient(145deg, #ffffff, #62b047);
+      color: #ffffff;
+      border: 3px solid #ffffff;
+      outline: none;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .menu-item:hover img,
+    .menu-item:focus-visible img {
+      filter: brightness(1.05);
+    }
+
+    .restore-hud-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 25;
+      background: #0f0a00;
+      color: #ffd139;
+      border: 2px solid #ffd139;
+      padding: 8px 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .restore-hud-btn[hidden] {
+      display: none !important;
+    }
+
+    /* Modais interativos (Arcade, Perfil/Sprites, Opcoes, Ranking, Ajuda, Creditos) */
+    .gg-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .gg-modal-backdrop[hidden] {
+      display: none !important;
+    }
+
+    .gg-modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #0c1220;
+      border: 4px solid #ffd139;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+      color: #f8fafc;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .gg-modal-header {
+      background: #0f0a00;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #ffd139;
+    }
+
+    .gg-modal-header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #ffd139;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .gg-close-btn {
+      background: #dc2626;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-weight: 700;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .gg-modal-body {
+      padding: 16px;
+    }
+
+    .gg-modal-body p {
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .arcade-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arcade-stage-wrap .meta-label {
+      margin: 0;
+      font-family: monospace;
+      font-size: 14px;
+      color: #4da8ff;
+      font-weight: 700;
+    }
+
+    .arcade-stage-wrap .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .btn {
+      border: 2px solid #ffffff;
+      padding: 8px 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .btn--primary {
+      background: #0088ff;
+      color: #ffffff;
+    }
+
+    .btn--secondary {
+      background: #1e293b;
+      color: #f8fafc;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gallery-card {
+      background: #162032;
+      border: 2px solid #334155;
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .gallery-card img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #162032;
+      border: 2px solid #334155;
+      padding: 10px 12px;
+    }
+
+    .ranking-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .ranking-table th,
+    .ranking-table td {
+      border: 1px solid #334155;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .ranking-table th {
+      background: #162032;
+      color: #ffd139;
+    }
+
+    /* Secao Showcase Universo Abaixo do Menu */
+    .universe-showcase {
+      background: #07090f;
+      border-top: 4px solid #ffd139;
+      padding: 28px 20px 36px;
+      color: #f8fafc;
+      text-align: center;
+    }
+
+    .universe-showcase-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .universe-logo {
+      width: min(460px, 90%);
+      height: auto;
+      display: block;
+      margin: 0 auto 16px;
+    }
+
+    .universe-wallpaper {
+      width: 100%;
+      border: 3px solid #1e293b;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .universe-caption {
+      margin: 14px auto 0;
+      max-width: 720px;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    @keyframes puloBase {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-90px); }
+      60% { transform: translateY(-5px); }
+    }
+    @keyframes moverNuvens { 0% { transform: translateX(1920px); } 100% { transform: translateX(-1920px); } }
+    @keyframes moverMontanhas1 { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    @keyframes moverMontanhas2 { 0% { transform: translateX(100%); } 100% { transform: translateX(0); } }
+    @keyframes moverArvores { 0% { transform: translateX(1920px); } 100% { transform: translateX(-1920px); } }
+    @keyframes moverTrem { 0% { transform: translateX(-7000px); } 100% { transform: translateX(10000px); } }
+    @keyframes moverChao1 { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    @keyframes moverChao2 { 0% { transform: translateX(100%); } 100% { transform: translateX(0); } }
+    @keyframes moverPoste { 0% { transform: translateX(1920px); } 100% { transform: translateX(-1920px); } }
+    @keyframes moverMF { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(18px); } }
+    @keyframes particulass { 0% { transform: translateY(0); } 50% { transform: translateY(200px); } 75% { transform: translateY(50px); } 100% { transform: translateX(100px); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes animStar { from { transform: translateY(0); } to { transform: translateY(-200px); } }
+
+    /* RESPONSIVIDADE MOBILE CORRIGIDA (390x844) */
+    @media (max-width: 720px) {
+      #container-jogo {
+        min-height: 100vh;
+        height: 100vh;
+      }
+
+      .HUD {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        top: auto;
+        bottom: 20px;
+        padding: 12px 10px;
+        max-height: calc(100vh - 110px);
+      }
+
+      .HUD > img {
+        width: 175px;
+        margin-top: -58px;
+      }
+
+      .menu {
+        gap: 8px;
+      }
+
+      .menu-item {
+        font-size: 0.65rem;
+        min-height: 76px;
+        padding: 6px 4px;
+        letter-spacing: 0.3px;
+      }
+
+      .menu-item img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .base {
+        width: 130px;
+        height: 130px;
+        bottom: 36px;
+      }
+
+      .mf {
+        left: 14px;
+        bottom: auto;
+        top: 90px;
+        transform: scale(0.7);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main id="container-jogo">
+    <div class="filtroO" id="crtOverlay"></div>
+    <section class="animated-background" aria-hidden="true">
+      <div id="stars1"></div>
+      <div id="stars2"></div>
+      <div id="stars3"></div>
+    </section>
+    <div class="fooog" aria-hidden="true"></div>
+    <div class="planodefundoo" aria-hidden="true"></div>
+    <div class="navezinha" aria-hidden="true"><img src="ghost/Basevoar.gif" alt=""></div>
+    <div class="nuvem" style="top:50px;left:100px" aria-hidden="true"></div>
+    <div class="bandeirinhaM" aria-hidden="true"></div>
+    <div class="nuvem" style="top:150px;left:300px" aria-hidden="true"></div>
+    <div class="bandeirinha" aria-hidden="true"></div>
+    <div class="montanhass montanhass-1" aria-hidden="true"></div>
+    <div class="montanhass montanhass-2" aria-hidden="true"></div>
+    <div class="nuvem" style="top:100px;left:500px" aria-hidden="true"></div>
+    <div class="trem" aria-hidden="true"></div>
+    <div class="montanha montanha-1" aria-hidden="true"></div>
+    <div class="montanha montanha-2" aria-hidden="true"></div>
+    <div class="graminhaa graminhaa-1" aria-hidden="true"></div>
+    <div class="graminhaa graminhaa-2" aria-hidden="true"></div>
+    <div class="arvore" style="left:200px" aria-hidden="true"></div>
+    <div class="arvore" style="left:1400px" aria-hidden="true"></div>
+    <div class="poste" style="left:200px" aria-hidden="true"></div>
+    <div class="mf" aria-hidden="true"></div>
+    <div class="mf mf-tocha" aria-hidden="true"></div>
+    <div class="chao chao-1" aria-hidden="true"></div>
+    <div class="chao chao-2" aria-hidden="true"></div>
+    <div class="base" style="animation-delay:0.3s" aria-hidden="true"><img src="ghost/Base000.gif" alt=""></div>
+    <div class="base" style="left:200px;animation-delay:0.2s" aria-hidden="true"><img src="ghost/Base003.gif" alt=""></div>
+    <div class="base" style="left:350px;animation-delay:0.1s" aria-hidden="true"><img src="ghost/Basejojo.gif" alt=""></div>
+    <div class="poste" aria-hidden="true"></div>
+
+    <button type="button" class="restore-hud-btn" id="restoreHudBtn" hidden>Abrir Menu</button>
+
+    <section class="HUD" id="hudPanel" aria-label="Menu principal GhostGhosts">
+      <img src="ghost/animgg.gif" alt="Personagens 3D animados de GhostGhosts">
+      <nav class="menu" aria-label="Acoes do jogo">
+        <button type="button" class="menu-item" data-action="play">
+          <img src="ghost/play.svg" alt="Iniciar Jogo">
+          <span>Iniciar Jogo</span>
+        </button>
+        <button type="button" class="menu-item" data-action="load">
+          <img src="ghost/loading_bar.svg" alt="Carregar Jogo">
+          <span>Carregar Jogo</span>
+        </button>
+        <button type="button" class="menu-item" data-action="options">
+          <img src="ghost/chevron_right.svg" alt="Opcoes">
+          <span>Opções</span>
+        </button>
+        <button type="button" class="menu-item" data-action="settings">
+          <img src="ghost/settings.svg" alt="Configuracoes">
+          <span>Configurações</span>
+        </button>
+        <button type="button" class="menu-item" data-action="help">
+          <img src="ghost/help.svg" alt="Ajuda">
+          <span>Ajuda</span>
+        </button>
+        <button type="button" class="menu-item" data-action="ranking">
+          <img src="ghost/leaderboard.svg" alt="Ranking">
+          <span>Ranking</span>
+        </button>
+        <button type="button" class="menu-item" data-action="profile">
+          <img src="ghost/pixel_cat.svg" alt="Perfil e Sprites">
+          <span>Perfil</span>
+        </button>
+        <button type="button" class="menu-item" data-action="credits">
+          <img src="ghost/book_and_pencil.svg" alt="Creditos">
+          <span>Créditos</span>
+        </button>
+        <button type="button" class="menu-item" data-action="exit">
+          <img src="ghost/close.svg" alt="Ocultar Menu">
+          <span>Sair</span>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <section class="universe-showcase" aria-label="Universo GhostGhosts">
+    <div class="universe-showcase-inner">
+      <img src="ghost/Logo GhostGhost Universo.png" alt="Logo The GhostGhost Universe" class="universe-logo">
+      <img src="ghost/Wallpaper-GhostGhost-2.png" alt="Arte 3D voxel do universo GhostGhosts com trem CPTM" class="universe-wallpaper">
+      <p class="universe-caption">
+        Franquia autoral de ficcao cientifica em pixel art e arte voxel sobre alienigenas que caem na Terra apos pane na nave.
+        Inclui menu web parallax em CSS com sprites autorais, mini-arcade HTML5 jogavel e versao completa v0.2.8 em Construct 2.
+      </p>
+    </div>
+  </section>
+
+  <!-- Modal Unico Funcional do Menu -->
+  <div class="gg-modal-backdrop" id="ggModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="ggModalTitle" hidden>
+    <div class="gg-modal">
+      <div class="gg-modal-header">
+        <h2 id="ggModalTitle">GhostGhosts</h2>
+        <button type="button" class="gg-close-btn" id="ggModalCloseBtn" aria-label="Fechar janela">Fechar</button>
+      </div>
+      <div class="gg-modal-body" id="ggModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { mount } from './edvan-org-demo/ghostghosts.js';
+
+    const STORAGE_KEY = 'ghostghosts_records_v1';
+    const SETTINGS_KEY = 'ghostghosts_prefs_v1';
+
+    const prefs = {
+      crt: true,
+      motion: true,
+      sfx: true,
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+      if (saved) Object.assign(prefs, saved);
+    } catch {}
+
+    function applyPrefs() {
+      document.getElementById('crtOverlay').classList.toggle('off', !prefs.crt);
+      document.body.classList.toggle('paused-motion', !prefs.motion);
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(prefs)); } catch {}
+    }
+
+    function playChiptuneTone(type) {
+      if (!prefs.sfx) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        const now = ctx.currentTime;
+        const freqMap = { click: 520, success: 740, error: 180 };
+        osc.frequency.setValueAtTime(freqMap[type] || 440, now);
+        gain.gain.setValueAtTime(0.05, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+        osc.onended = () => ctx.close();
+      } catch {}
+    }
+
+    window.addEventListener('edvan:sfx', (e) => playChiptuneTone(e.detail?.trigger));
+
+    function getRecords() {
+      try {
+        const rows = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(rows) ? rows : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveScore(score, wave) {
+      const rows = getRecords();
+      rows.push({
+        score: Number(score || 0),
+        wave: Number(wave || 1),
+        date: new Date().toLocaleDateString('pt-BR'),
+      });
+      rows.sort((a, b) => b.score - a.score);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows.slice(0, 8))); } catch {}
+    }
+
+    let currentWave = 1;
+    window.addEventListener('edvan:app:event', (e) => {
+      if (e.detail?.app !== 'ghostghosts') return;
+      if (e.detail.action === 'wave') currentWave = Number(e.detail.value || 1);
+      if (e.detail.action === 'gameover') saveScore(e.detail.value, currentWave);
+    });
+
+    const backdrop = document.getElementById('ggModalBackdrop');
+    const modalTitle = document.getElementById('ggModalTitle');
+    const modalBody = document.getElementById('ggModalBody');
+    let activeUnmount = null;
+
+    function closeModal() {
+      if (typeof activeUnmount === 'function') {
+        activeUnmount();
+        activeUnmount = null;
+      }
+      modalBody.replaceChildren();
+      backdrop.hidden = true;
+    }
+
+    function openModal(title, builderFn) {
+      closeModal();
+      modalTitle.textContent = title;
+      builderFn(modalBody);
+      backdrop.hidden = false;
+    }
+
+    function buildArcadeModal(container) {
+      const intro = document.createElement('p');
+      intro.textContent = 'Defenda a nave na orbita da Terra. Use Setas (ou botoes Esq/Dir) e Espaco para disparar contra a esquadrilha.';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'arcade-stage-wrap';
+
+      const extRow = document.createElement('div');
+      extRow.style.marginTop = '12px';
+      extRow.style.display = 'flex';
+      extRow.style.justifyContent = 'space-between';
+      extRow.style.alignItems = 'center';
+      extRow.style.flexWrap = 'wrap';
+      extRow.style.gap = '8px';
+
+      const link = document.createElement('a');
+      link.className = 'btn btn--secondary';
+      link.href = 'https://edvan.org/projetos/jogos-itch/';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Versao Construct 2 v0.2.8 (Itch.io)';
+
+      const saveNowBtn = document.createElement('button');
+      saveNowBtn.type = 'button';
+      saveNowBtn.className = 'btn btn--secondary';
+      saveNowBtn.textContent = 'Registrar Pontuacao';
+      saveNowBtn.addEventListener('click', () => {
+        const hudTxt = wrap.querySelector('.meta-label')?.textContent || '';
+        const m = hudTxt.match(/Pontos:\s*(\d+)/);
+        const pts = m ? Number(m[1]) : 0;
+        saveScore(pts, currentWave);
+        saveNowBtn.textContent = `Salvo (${pts} pts)`;
+      });
+
+      extRow.append(saveNowBtn, link);
+      container.append(intro, wrap, extRow);
+
+      activeUnmount = mount(wrap, { sandboxUrl: 'https://edvan.org/projetos/ghostghosts/' });
+    }
+
+    function buildOptionsModal(container, titleLabel) {
+      const info = document.createElement('p');
+      info.textContent = `${titleLabel} do cenario parallax osGGGs e audio sintetizado 8-bit.`;
+      const list = document.createElement('div');
+      list.className = 'options-list';
+
+      const toggles = [
+        ['crt', 'Filtro CRT e Ruido Visual (noisy.png)'],
+        ['motion', 'Animacoes Parallax e Trem da CPTM'],
+        ['sfx', 'Efeitos Sonoros Chiptune 8-bit'],
+      ];
+
+      toggles.forEach(([key, label]) => {
+        const row = document.createElement('div');
+        row.className = 'option-row';
+        const span = document.createElement('span');
+        span.textContent = label;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = prefs[key] ? 'btn btn--primary' : 'btn btn--secondary';
+        btn.textContent = prefs[key] ? 'Ativo' : 'Desligado';
+        btn.addEventListener('click', () => {
+          prefs[key] = !prefs[key];
+          btn.className = prefs[key] ? 'btn btn--primary' : 'btn btn--secondary';
+          btn.textContent = prefs[key] ? 'Ativo' : 'Desligado';
+          applyPrefs();
+        });
+        row.append(span, btn);
+        list.appendChild(row);
+      });
+
+      container.append(info, list);
+    }
+
+    function buildProfileModal(container) {
+      const p = document.createElement('p');
+      p.textContent = 'Acervo de sprites autorais em pixel art e voxel da franquia GhostGhosts presentes em ghost/.';
+      const sprites = [
+        ['Base000.gif', 'Ghost Canhao'],
+        ['Base003.gif', 'Mago Cosmico'],
+        ['BaseAkatsuki.gif', 'Ghost Akatsuki'],
+        ['Basejojo.gif', 'Ghost Soldado'],
+        ['Basevoar.gif', 'Nave em Queda'],
+        ['BaseZ.png', 'Ghost Z'],
+        ['TorreDeGhostGhostAzul.png', 'Torre Azul GG'],
+        ['PetBaseNave.gif', 'Mini Nave Pet'],
+      ];
+      const grid = document.createElement('div');
+      grid.className = 'gallery-grid';
+      sprites.forEach(([file, name]) => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        const img = document.createElement('img');
+        img.src = `ghost/${file}`;
+        img.alt = name;
+        const lbl = document.createElement('div');
+        lbl.textContent = name;
+        card.append(img, lbl);
+        grid.appendChild(card);
+      });
+      container.append(p, grid);
+    }
+
+    function buildRankingModal(container) {
+      const rows = getRecords();
+      if (!rows.length) {
+        const p = document.createElement('p');
+        p.textContent = 'Nenhuma partida registrada ainda. Abra Iniciar Jogo, pontue e registre seu recorde!';
+        container.appendChild(p);
+        return;
+      }
+      const tbl = document.createElement('table');
+      tbl.className = 'ranking-table';
+      const thead = document.createElement('thead');
+      const hr = document.createElement('tr');
+      ['Posicao', 'Pontos', 'Onda', 'Data'].forEach((h) => {
+        const th = document.createElement('th');
+        th.textContent = h;
+        hr.appendChild(th);
+      });
+      thead.appendChild(hr);
+
+      const tbody = document.createElement('tbody');
+      rows.forEach((r, idx) => {
+        const tr = document.createElement('tr');
+        [String(idx + 1), String(r.score), String(r.wave), r.date].forEach((val) => {
+          const td = document.createElement('td');
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      tbl.append(thead, tbody);
+      container.appendChild(tbl);
+    }
+
+    const actions = {
+      play: () => openModal('GhostGhosts - Missao Arcade', buildArcadeModal),
+      load: () => openModal('Carregar Progresso', (c) => {
+        const rows = getRecords();
+        const p = document.createElement('p');
+        p.textContent = rows.length
+          ? `Ultimo recorde salvo: ${rows[0].score} pontos (Onda ${rows[0].wave}) em ${rows[0].date}.`
+          : 'Nenhum salvamento encontrado no navegador. Inicie uma nova partida para salvar automaticamente.';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn btn--primary';
+        btn.textContent = 'Jogar Agora';
+        btn.addEventListener('click', () => openModal('GhostGhosts - Missao Arcade', buildArcadeModal));
+        c.append(p, btn);
+      }),
+      options: () => openModal('Opcoes', (c) => buildOptionsModal(c, 'Opcoes')),
+      settings: () => openModal('Configuracoes', (c) => buildOptionsModal(c, 'Configuracoes')),
+      help: () => openModal('Ajuda e Controles', (c) => {
+        const p1 = document.createElement('p');
+        p1.textContent = 'No modo Arcade: mova a nave com as setas Esquerda/Direita (ou toques em Esq/Dir no celular) e dispare com Espaco ou botao Disparar.';
+        const p2 = document.createElement('p');
+        p2.textContent = 'Historia: apos uma pane na nave mae, alienigenas fantasma caem sobre a Terra entre montanhas flutuantes, tochas e a linha ferroviaria da CPTM.';
+        c.append(p1, p2);
+      }),
+      ranking: () => openModal('Ranking Local', buildRankingModal),
+      profile: () => openModal('Perfil e Acervo de Sprites', buildProfileModal),
+      credits: () => openModal('Creditos Oficiais', (c) => {
+        const p1 = document.createElement('p');
+        p1.textContent = 'Criacao, sprites autorais em pixel art, prototipo parallax osGGGs e jogo Construct 2 v0.2.8 por Edvan Pinheiro (edvan.org).';
+        const p2 = document.createElement('p');
+        p2.textContent = 'Inclui modelo 3D BaseCarroca e arte voxel The GhostGhost Universe.';
+        c.append(p1, p2);
+      }),
+      exit: () => {
+        document.getElementById('hudPanel').classList.add('collapsed');
+        document.getElementById('restoreHudBtn').hidden = false;
+      },
+    };
+
+    document.querySelectorAll('.menu-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playChiptuneTone('click');
+        const fn = actions[btn.dataset.action];
+        if (fn) fn();
+      });
+    });
+
+    document.getElementById('restoreHudBtn').addEventListener('click', () => {
+      document.getElementById('hudPanel').classList.remove('collapsed');
+      document.getElementById('restoreHudBtn').hidden = true;
+    });
+
+    document.getElementById('ggModalCloseBtn').addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !backdrop.hidden) closeModal();
+    });
+
+    applyPrefs();
+  </script>
+</body>
+</html>
